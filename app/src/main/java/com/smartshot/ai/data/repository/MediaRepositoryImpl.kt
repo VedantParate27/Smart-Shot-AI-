@@ -1,6 +1,6 @@
 package com.parthmore.smartshotai.data.repository
 
-import com.parthmore.smartshotai.data.local.db.PhotoDao
+import com.smartshot.ai.data.local.dao.PhotoDao
 import com.parthmore.smartshotai.data.mediastore.MediaStoreDataSource
 import com.parthmore.smartshotai.domain.model.PhotoItem
 import com.parthmore.smartshotai.domain.model.SimilarityCluster
