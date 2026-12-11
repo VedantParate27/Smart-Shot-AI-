@@ -48,6 +48,8 @@ interface PhotoDao {
             eyeScore = :eyeScore,
             smileScore = :smileScore,
             gateFlags = :gateFlags,
+            width = :width,
+            height = :height,
             status = :status,
             failReason = :failReason,
             analysisVersion = :analysisVersion
@@ -65,6 +67,8 @@ interface PhotoDao {
         eyeScore: Float?,
         smileScore: Float?,
         gateFlags: Int,
+        width: Int,
+        height: Int,
         status: PhotoAnalysisStatus,
         failReason: String?,
         analysisVersion: Int,
@@ -72,6 +76,12 @@ interface PhotoDao {
 
     @Query("UPDATE photo SET status = :status, failReason = :failReason WHERE photoId = :photoId")
     suspend fun updateStatus(photoId: Long, status: PhotoAnalysisStatus, failReason: String?): Int
+
+    @Query("UPDATE photo SET contentHash = :contentHash, sizeBytes = :sizeBytes WHERE photoId = :photoId")
+    suspend fun updateContentHashAndSize(photoId: Long, contentHash: String?, sizeBytes: Long): Int
+
+    @Query("UPDATE photo SET gateFlags = :gateFlags WHERE photoId = :photoId")
+    suspend fun updateGateFlags(photoId: Long, gateFlags: Int): Int
 
     @Query("DELETE FROM photo WHERE photoId IN (:photoIds)")
     suspend fun deleteByIds(photoIds: Collection<Long>): Int

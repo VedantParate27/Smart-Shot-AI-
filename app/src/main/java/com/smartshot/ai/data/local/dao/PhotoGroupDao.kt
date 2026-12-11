@@ -43,6 +43,10 @@ interface PhotoGroupDao {
     fun observeBySession(sessionId: Long): Flow<List<PhotoGroupEntity>>
 
     @Transaction
+    @Query("SELECT * FROM photo_group WHERE groupId = :groupId LIMIT 1")
+    suspend fun getGroupWithMembers(groupId: Long): PhotoGroupWithMembers?
+
+    @Transaction
     @Query("SELECT * FROM photo_group WHERE sessionId = :sessionId ORDER BY reclaimableBytes DESC, groupId ASC")
     fun observeGroupsWithMembers(sessionId: Long): Flow<List<PhotoGroupWithMembers>>
 

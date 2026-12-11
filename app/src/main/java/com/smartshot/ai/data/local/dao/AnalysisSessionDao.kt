@@ -34,4 +34,7 @@ interface AnalysisSessionDao {
 
     @Query("DELETE FROM analysis_session WHERE sessionId = :sessionId")
     suspend fun deleteById(sessionId: Long): Int
+
+    @Query("DELETE FROM analysis_session")
+    suspend fun deleteAll(): Int
 }

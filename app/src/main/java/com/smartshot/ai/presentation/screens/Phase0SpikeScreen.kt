@@ -27,6 +27,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -62,6 +63,7 @@ fun Phase0SpikeScreen(
     incomingSharedUris: List<Uri>,
     sharedTriggerKey: Int,
     modifier: Modifier = Modifier,
+    onBack: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -180,6 +182,13 @@ fun Phase0SpikeScreen(
             TopAppBar(
                 title = {
                     Text(text = "Phase 0 Spikes (API ${Build.VERSION.SDK_INT})")
+                },
+                actions = {
+                    if (onBack != null) {
+                        TextButton(onClick = onBack) {
+                            Text(text = "Back")
+                        }
+                    }
                 },
             )
         },
